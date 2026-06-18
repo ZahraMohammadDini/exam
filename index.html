@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intermediate Grammar in Use - MCQ Exam</title>
+    <style>
+        /* ── reset & base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f9fc;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.03);
+            padding: 2.5rem 2.5rem 3rem;
+        }
+
+        /* ── header ── */
+        .exam-header {
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exam-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0b2b4a, #1a4b6d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .exam-header .sub {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .exam-header .sub .badge {
+            background: #eef2f6;
+            padding: 0.25rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+            letter-spacing: 0.01em;
+        }
+
+        /* ── progress bar ── */
+        .progress-wrap {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9edf2;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border-radius: 100px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+        }
+
+        /* ── question card ── */
+        .question-card {
+            background: #fafcff;
+            border: 1px solid #e9edf2;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 1.25rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: #d0d9e6;
+        }
+
+        .question-card.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .question-card.wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .question-card .q-head {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .question-card .q-num {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #3b82f6;
+            background: #eef4ff;
+            padding: 0.1rem 0.7rem;
+            border-radius: 100px;
+            font-feature-settings: "tnum";
+        }
+
+        .question-card .q-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .question-card .q-text .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2px dashed #94a3b8;
+            margin: 0 2px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        /* ── options ── */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1.5rem;
+            margin-top: 0.6rem;
+        }
+
+        @media (max-width: 640px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            padding: 0.3rem 0.4rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .options label:hover {
+            background: #f1f5f9;
+        }
+
+        .options input[type="radio"] {
+            accent-color: #2563eb;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"]:disabled {
+            accent-color: #94a3b8;
+        }
+
+        .options .opt-label {
+            font-weight: 450;
+        }
+
+        /* ── status indicators ── */
+        .q-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.1rem 0.7rem;
+            border-radius: 100px;
+            margin-left: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .q-status.show {
+            opacity: 1;
+        }
+
+        .q-status.correct-badge {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .q-status.wrong-badge {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .q-status .icon {
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        /* ── submit / reset ── */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e9edf2;
+        }
+
+        .btn {
+            padding: 0.75rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            background: #eef2f6;
+            color: #1e293b;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #eef2f6;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: #22c55e;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* ── results ── */
+        #results {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eef2f6;
+            display: none;
+        }
+
+        #results.show {
+            display: block;
+        }
+
+        .score-board {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 3rem;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .score-board .score-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .score-board .score-item .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .score-board .score-item .num.green {
+            color: #16a34a;
+        }
+        .score-board .score-item .num.red {
+            color: #dc2626;
+        }
+        .score-board .score-item .num.blue {
+            color: #2563eb;
+        }
+
+        .score-board .score-item .lbl {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 450;
+        }
+
+        .score-board .pct {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-left: auto;
+        }
+
+        /* ── wrong answers table ── */
+        .wrong-table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid #e9edf2;
+        }
+
+        .wrong-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 480px;
+        }
+
+        .wrong-table th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .wrong-table td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: middle;
+        }
+
+        .wrong-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .wrong-table .q-ref {
+            font-weight: 500;
+            color: #3b82f6;
+            font-feature-settings: "tnum";
+        }
+
+        .wrong-table .wrong-ans {
+            color: #dc2626;
+            font-weight: 500;
+        }
+
+        .wrong-table .correct-ans {
+            color: #16a34a;
+            font-weight: 500;
+        }
+
+        .wrong-table .topic {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .no-wrong {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: #16a34a;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .no-wrong .big-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ── misc ── */
+        .text-muted {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+                border-radius: 20px;
+            }
+            .exam-header h1 {
+                font-size: 1.5rem;
+            }
+            .question-card {
+                padding: 1.2rem 1rem;
+            }
+            .question-card .q-text {
+                font-size: 0.95rem;
+            }
+            .options label {
+                font-size: 0.9rem;
+            }
+            .score-board {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                padding: 1.2rem 1.2rem;
+            }
+            .score-board .pct {
+                margin-left: 0;
+            }
+            .btn {
+                padding: 0.65rem 1.8rem;
+                font-size: 0.95rem;
+            }
+            .wrong-table {
+                font-size: 0.8rem;
+                min-width: 360px;
+            }
+            .wrong-table th,
+            .wrong-table td {
+                padding: 0.5rem 0.6rem;
+            }
+        }
+
+        /* ── print friendly ── */
+        @media print {
+            .btn,
+            .actions {
+                display: none !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                border: 1px solid #ccc;
+                background: #fff !important;
+            }
+            .q-status {
+                display: none !important;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            #results {
+                display: block !important;
+            }
+        }
+
+        /* smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+
+        <!-- HEADER -->
+        <header class="exam-header">
+            <h1>📘 Intermediate Grammar in Use</h1>
+            <div class="sub">
+                <span>Multiple‑Choice Exam &bull; 62 questions</span>
+                <span class="badge">⏱ 75–90 min</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS -->
+        <div class="progress-wrap">
+            <div class="progress-bar">
+                <div class="fill" id="progressFill"></div>
+            </div>
+            <div class="progress-label">
+                <span id="answeredCount">0</span>
+                <span>62 answered</span>
+            </div>
+        </div>
+
+        <!-- QUESTIONS -->
+        <div id="questionsContainer"></div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button class="btn btn-primary" id="submitBtn">✅ Submit exam</button>
+            <button class="btn btn-secondary" id="resetBtn">⟳ Reset all</button>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="results">
+            <div class="score-board" id="scoreBoard"></div>
+            <div id="wrongTableWrap"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // ──────────────────────────────────────────────────────────────
+        // DATA – all 62 questions with correct answers & reference
+        // ──────────────────────────────────────────────────────────────
+
+        const questions = [{
+            id: 1,
+            text: 'We can go out now. It ___ any more.',
+            options: ["isn't raining", "doesn't rain", "wasn't raining", "hadn't rained"],
+            correct: 'A',
+            ref: 'Units 1-6',
+            topic: 'Present and past'
+        }, {
+            id: 2,
+            text: 'Katherine ___ for me when I arrived.',
+            options: ['waited', 'was waiting', 'has waited', 'had waited'],
+            correct: 'B',
+            ref: 'Units 1-6',
+            topic: 'Present and past'
+        }, {
+            id: 3,
+            text: 'I ___ hungry. Let\'s go and have something to eat.',
+            options: ['get', 'am getting', 'got', 'had got'],
+            correct: 'B',
+            ref: 'Units 1-6',
+            topic: 'Present and past'
+        }, {
+            id: 4,
+            text: 'What ___ in your spare time? Do you have any hobbies?',
+            options: ['do you do', 'are you doing', 'have you done', 'were you doing'],
+            correct: 'A',
+            ref: 'Units 1-6',
+            topic: 'Present and past'
+        }, {
+            id: 5,
+            text: 'Everything is going well. We ___ any problems so far.',
+            options: ["didn't have", "haven't had", "don't have", "had not had"],
+            correct: 'B',
+            ref: 'Units 7-14',
+            topic: 'Present perfect'
+        }, {
+            id: 6,
+            text: 'Lisa ___ to work yesterday. She wasn\'t feeling well.',
+            options: ["didn't go", "hasn't gone", "isn't going", "wasn't going"],
+            correct: 'A',
+            ref: 'Units 7-14',
+            topic: 'Present / past perfect'
+        }, {
+            id: 7,
+            text: 'Look! That man over there ___ the same sweater as you.',
+            options: ['wears', 'is wearing', 'wore', 'has worn'],
+            correct: 'B',
+            ref: 'Units 7-14',
+            topic: 'Present / past perfect'
+        }, {
+            id: 8,
+            text: 'I ___ to New Zealand last year.',
+            options: ['go', 'went', 'have been', 'was going'],
+            correct: 'B',
+            ref: 'Units 7-14',
+            topic: 'Present / past perfect'
+        }, {
+            id: 9,
+            text: 'This is a nice hotel, isn\'t it? Is this the first time you ___ here?',
+            options: ['stay', 'stayed', 'have stayed', 'are staying'],
+            correct: 'C',
+            ref: 'Units 7-14',
+            topic: 'Present perfect'
+        }, {
+            id: 10,
+            text: 'How long ___ the same job?',
+            options: ['do you do', 'have you been doing', 'are you doing', 'did you do'],
+            correct: 'B',
+            ref: 'Units 7-14',
+            topic: 'Present perfect continuous'
+        }, {
+            id: 11,
+            text: 'We have known each other ___ we were children.',
+            options: ['for', 'since', 'from', 'by'],
+            correct: 'B',
+            ref: 'Units 7-14',
+            topic: 'for / since'
+        }, {
+            id: 12,
+            text: 'Last night I ___ to bed and ___ a book when suddenly I heard a noise.',
+            options: ['just went / read', 'had just gone / was reading', 'have just gone / have read',
+                'was just going / had read'
+            ],
+            correct: 'B',
+            ref: 'Units 15-18',
+            topic: 'Past perfect'
+        }, {
+            id: 13,
+            text: 'We were surprised when Jess and Nick got married last year. They ___ each other only a few weeks.',
+            options: ['knew', 'had known', 'have known', 'would know'],
+            correct: 'B',
+            ref: 'Units 15-18',
+            topic: 'Past perfect'
+        }, {
+            id: 14,
+            text: 'Ann didn\'t see me wave to her. She ___ in the other direction.',
+            options: ['looked', 'was looking', 'has looked', 'had looked'],
+            correct: 'B',
+            ref: 'Units 15-18',
+            topic: 'Past continuous'
+        }, {
+            id: 15,
+            text: 'I ___ a lot, but I don\'t use my car very much these days.',
+            options: ['drive', 'used to drive', 'am driving', 'have driven'],
+            correct: 'B',
+            ref: 'Units 15-18',
+            topic: 'Used to'
+        }, {
+            id: 16,
+            text: 'When I was a child, I ___ a lot of bad dreams.',
+            options: ['had', 'used to have', 'have had', 'was having'],
+            correct: 'B',
+            ref: 'Units 15-18',
+            topic: 'Used to'
+        }, {
+            id: 17,
+            text: 'I feel a bit hungry. I think I ___ something to eat.',
+            options: ['will have', 'am going to have', 'have had', 'am having'],
+            correct: 'A',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 18,
+            text: 'Why are you putting on your coat? ___ somewhere?',
+            options: ['Will you go', 'Are you going', 'Do you go', 'Did you go'],
+            correct: 'B',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 19,
+            text: 'Look! That plane is flying towards the airport. It ___.',
+            options: ['lands', 'is landing', 'is going to land', 'will land'],
+            correct: 'C',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 20,
+            text: 'What time ___ tomorrow? About 10.30?',
+            options: ['am I phoning you', 'shall I phone you', 'do I phone you', 'I will phone you'],
+            correct: 'B',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 21,
+            text: 'I\'m not ready yet. ___ you when I\'m ready.',
+            options: ['I tell', "I'm telling", "I'll tell", "I'm going to tell"],
+            correct: 'C',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 22,
+            text: 'Are you still watching that programme? What time ___?',
+            options: ['does it finish', 'is it finishing', 'will it finish', 'has it finished'],
+            correct: 'A',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 23,
+            text: 'Are you doing anything tomorrow evening?',
+            options: ['Do you do', 'Are you doing', 'Will you do', 'Have you done'],
+            correct: 'B',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 24,
+            text: 'We are planning a holiday in Spain. We have decided to ___ a car.',
+            options: ['rent', 'are renting', 'will rent', 'rented'],
+            correct: 'A',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 25,
+            text: 'We are having a party next Saturday. Can you come? Some friends of mine ___ to stay with me next week.',
+            options: ['come', 'are coming', 'will come', 'have come'],
+            correct: 'B',
+            ref: 'Units 19-25',
+            topic: 'Future'
+        }, {
+            id: 26,
+            text: 'I can\'t find the theatre tickets. They ___ out of my pocket.',
+            options: ['must have fallen', 'should have fallen', 'had to fall', 'may fall'],
+            correct: 'A',
+            ref: 'Units 26-36',
+            topic: 'Modal verbs'
+        }, {
+            id: 27,
+            text: 'We have plenty of time. We ___ yet.',
+            options: ["mustn't go", "don't have to go", "can't go", "shouldn't go"],
+            correct: 'B',
+            ref: 'Units 26-36',
+            topic: 'Modal verbs'
+        }, {
+            id: 28,
+            text: 'I looked everywhere for Helen, but I ___ her.',
+            options: ["couldn't find", "couldn't have found", "wasn't able finding", "mustn't find"],
+            correct: 'A',
+            ref: 'Units 26-36',
+            topic: 'Modal verbs'
+        }, {
+            id: 29,
+            text: '\'What do you think of my theory?\' \'You ___ right, but I\'m not sure.\'',
+            options: ['could be', 'must be', 'can be', 'will be'],
+            correct: 'A',
+            ref: 'Units 26-36',
+            topic: 'Modal verbs'
+        }, {
+            id: 30,
+            text: 'I\'m not sure whether I\'ll be free on Saturday. I ___ work.',
+            options: ['must have to', 'may have to', 'should have to', 'can have to'],
+            correct: 'B',
+            ref: 'Units 26-36',
+            topic: 'Modal verbs'
+        }, {
+            id: 31,
+            text: 'If you ___ a wallet in the street, what would you do with it?',
+            options: ['find', 'found', 'had found', 'would find'],
+            correct: 'B',
+            ref: 'Units 25, 38-40',
+            topic: 'Conditionals'
+        }, {
+            id: 32,
+            text: 'If the doorbell ___, don\'t answer it.',
+            options: ['ring', 'rings', 'rang', 'will ring'],
+            correct: 'B',
+            ref: 'Units 25, 38-40',
+            topic: 'Conditionals'
+        }, {
+            id: 33,
+            text: 'If I ___ he was in hospital, I would have gone to visit him.',
+            options: ['know', 'had known', 'would know', 'knew'],
+            correct: 'B',
+            ref: 'Units 25, 38-40',
+            topic: 'Conditionals'
+        }, {
+            id: 34,
+            text: 'If Lisa ___ to bed so late, she wouldn\'t be tired all the time.',
+            options: ["doesn't go", "didn't go", "hadn't gone", "won't go"],
+            correct: 'B',
+            ref: 'Units 25, 38-40',
+            topic: 'Conditionals'
+        }, {
+            id: 35,
+            text: 'If you\'d been driving more carefully, it ___.',
+            options: ["wouldn't happen", "wouldn't have happened", "didn't happen", "hadn't happened"],
+            correct: 'B',
+            ref: 'Units 25, 38-40',
+            topic: 'Conditionals'
+        }, {
+            id: 36,
+            text: 'The game ___ yesterday.',
+            options: ['cancelled', 'was cancelled', 'has cancelled', 'is cancelling'],
+            correct: 'B',
+            ref: 'Units 42-45',
+            topic: 'Passive'
+        }, {
+            id: 37,
+            text: 'The TV ___ . It\'s working again now.',
+            options: ['repaired', 'has repaired', 'has been repaired', 'was repairing'],
+            correct: 'C',
+            ref: 'Units 42-45',
+            topic: 'Passive'
+        }, {
+            id: 38,
+            text: 'Two people ___ injured in an accident at a factory this morning.',
+            options: ['reported', 'were reported', 'were reporting', 'have reported'],
+            correct: 'B',
+            ref: 'Units 42-45',
+            topic: 'Passive'
+        }, {
+            id: 39,
+            text: 'This house is quite old. It ___ over 100 years ago.',
+            options: ['built', 'was built', 'has built', 'has been built'],
+            correct: 'B',
+            ref: 'Units 42-45',
+            topic: 'Passive'
+        }, {
+            id: 40,
+            text: 'A woman phoned at lunchtime yesterday and asked if she ___ to Paul.',
+            options: ['can speak', 'could speak', 'may speak', 'speaks'],
+            correct: 'B',
+            ref: 'Units 47-50',
+            topic: 'Reported speech'
+        }, {
+            id: 41,
+            text: 'The immigration officer asked us why we ___ the country.',
+            options: ['are visiting', 'were visiting', 'visit', 'have visited'],
+            correct: 'B',
+            ref: 'Units 47-50',
+            topic: 'Reported speech'
+        }, {
+            id: 42,
+            text: 'Sue said she ___ me from the airport when she arrived.',
+            options: ['will phone', 'phoned', 'would phone', 'has phoned'],
+            correct: 'C',
+            ref: 'Units 47-50',
+            topic: 'Reported speech'
+        }, {
+            id: 43,
+            text: 'I don\'t mind ___ home, but I\'d rather get a taxi.',
+            options: ['walking', 'walk', 'to walk', 'walked'],
+            correct: 'A',
+            ref: 'Units 53-66',
+            topic: '-ing / to-infinitive'
+        }, {
+            id: 44,
+            text: 'I seem ___ my keys.',
+            options: ['lose', 'to lose', 'to have lost', 'having lost'],
+            correct: 'C',
+            ref: 'Units 53-66',
+            topic: '-ing / to-infinitive'
+        }, {
+            id: 45,
+            text: 'It\'s not worth ___ a taxi. I don\'t have far to go.',
+            options: ['take', 'taking', 'to take', 'to taking'],
+            correct: 'B',
+            ref: 'Units 53-66',
+            topic: '-ing / to-infinitive'
+        }, {
+            id: 46,
+            text: 'I don\'t usually like staying at ___ hotels, but last summer we spent two weeks at a very nice hotel by the sea.',
+            options: ['a', 'the', 'no article', 'an'],
+            correct: 'C',
+            ref: 'Units 69-78',
+            topic: 'Articles'
+        }, {
+            id: 47,
+            text: 'Helen is ___ economist. She lives in ___ United States.',
+            options: ['a / the', 'an / the', 'the / an', 'an / a'],
+            correct: 'B',
+            ref: 'Units 69-78',
+            topic: 'Articles'
+        }, {
+            id: 48,
+            text: 'I don\'t remember ___ about the accident.',
+            options: ['anything', 'something', 'nothing', 'everything'],
+            correct: 'A',
+            ref: 'Units 82-91',
+            topic: 'Pronouns / determiners'
+        }, {
+            id: 49,
+            text: 'Chris and I have known ___ for quite a long time.',
+            options: ['us', 'each other', 'ourselves', 'each others'],
+            correct: 'B',
+            ref: 'Units 82-91',
+            topic: 'Pronouns / determiners'
+        }, {
+            id: 50,
+            text: 'I was very tired after that long walk. I don\'t usually walk so ___.',
+            options: ['far', 'close', 'much', 'long'],
+            correct: 'A',
+            ref: 'Units 98-108',
+            topic: 'Adjectives / adverbs'
+        }, {
+            id: 51,
+            text: 'The building was ___ destroyed in the fire.',
+            options: ['total', 'totally', 'almost total', 'very total'],
+            correct: 'B',
+            ref: 'Units 98-108',
+            topic: 'Adjectives / adverbs'
+        }, {
+            id: 52,
+            text: 'I\'ll try to be on time, but don\'t worry if ___ late.',
+            options: ["I'm", "I'll be", "I was", "I've been"],
+            correct: 'A',
+            ref: 'Units 25, 38, 112-118',
+            topic: 'Conjunctions'
+        }, {
+            id: 53,
+            text: 'Take your coat with you ___ it gets cold later.',
+            options: ['if', 'in case', 'although', 'because'],
+            correct: 'B',
+            ref: 'Units 25, 38, 112-118',
+            topic: 'Conjunctions'
+        }, {
+            id: 54,
+            text: 'Jack has gone away. He\'ll be back ___ a week.',
+            options: ['on', 'in', 'at', 'by'],
+            correct: 'B',
+            ref: 'Units 12, 119-122',
+            topic: 'Prepositions (time)'
+        }, {
+            id: 55,
+            text: 'We\'re having a party ___ Saturday. Can you come?',
+            options: ['at', 'on', 'in', 'for'],
+            correct: 'B',
+            ref: 'Units 12, 119-122',
+            topic: 'Prepositions (time)'
+        }, {
+            id: 56,
+            text: 'There\'s a small shop ___ the end of this road.',
+            options: ['at', 'in', 'on', 'to'],
+            correct: 'A',
+            ref: 'Units 123-128',
+            topic: 'Prepositions (position)'
+        }, {
+            id: 57,
+            text: 'I\'ve got a stain ___ my jacket.',
+            options: ['on', 'in', 'at', 'by'],
+            correct: 'A',
+            ref: 'Units 123-128',
+            topic: 'Prepositions (position)'
+        }, {
+            id: 58,
+            text: 'The plan has been changed, but nobody seems to know the reason ___ this.',
+            options: ['of', 'for', 'about', 'with'],
+            correct: 'B',
+            ref: 'Units 129-131',
+            topic: 'Noun/adjective + preposition'
+        }, {
+            id: 59,
+            text: 'She works quite hard. You can\'t accuse her ___ being lazy.',
+            options: ['of', 'for', 'to', 'with'],
+            correct: 'A',
+            ref: 'Units 132-136',
+            topic: 'Verb + preposition'
+        }, {
+            id: 60,
+            text: 'Who\'s going to look ___ your children while you\'re at work?',
+            options: ['after', 'at', 'for', 'over'],
+            correct: 'A',
+            ref: 'Units 132-136',
+            topic: 'Verb + preposition'
+        }, {
+            id: 61,
+            text: 'The story Kate told wasn\'t true. She made it ___.',
+            options: ['up', 'off', 'on', 'out'],
+            correct: 'A',
+            ref: 'Units 137-145',
+            topic: 'Phrasal verbs'
+        }, {
+            id: 62,
+            text: 'The road was blocked by a bus that had ___.',
+            options: ['broken down', 'dropped out', 'turned over', 'taken off'],
+            correct: 'A',
+            ref: 'Units 137-145',
+            topic: 'Phrasal verbs'
+        }];
+
+        // ──────────────────────────────────────────────────────────────
+        // APP STATE
+        // ──────────────────────────────────────────────────────────────
+
+        const answers = {}; // qId -> 'A'|'B'|'C'|'D'
+        let submitted = false;
+
+        // ──────────────────────────────────────────────────────────────
+        // RENDER
+        // ──────────────────────────────────────────────────────────────
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.dataset.qid = q.id;
+
+                const optLabels = ['A', 'B', 'C', 'D'];
+
+                let optionsHTML = '';
+                q.options.forEach((opt, oi) => {
+                    const val = optLabels[oi];
+                    optionsHTML += `
+                        <label>
+                            <input type="radio" name="q${q.id}" value="${val}" data-qid="${q.id}" />
+                            <span class="opt-label"><strong>${val}.</strong> ${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-head">
+                        <span class="q-num">Q${q.id}</span>
+                        <span class="q-text">${q.text}</span>
+                        <span class="q-status" id="status_${q.id}"></span>
+                    </div>
+                    <div class="options">${optionsHTML}</div>
+                `;
+
+                container.appendChild(card);
+
+                // ── wire up radio change ──
+                const radios = card.querySelectorAll(`input[name="q${q.id}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', function() {
+                        if (submitted) return;
+                        answers[q.id] = this.value;
+                        updateProgress();
+                    });
+                });
+
+                // ── restore saved answer ──
+                if (answers[q.id]) {
+                    const checked = card.querySelector(`input[name="q${q.id}"][value="${answers[q.id]}"]`);
+                    if (checked) checked.checked = true;
+                }
+            });
+
+            updateProgress();
+        }
+
+        // ──────────────────────────────────────────────────────────────
+        // PROGRESS
+        // ──────────────────────────────────────────────────────────────
+
+        function updateProgress() {
+            const total = questions.length;
+            const answered = Object.keys(answers).length;
+            document.getElementById('answeredCount').textContent = answered;
+            const pct = Math.round((answered / total) * 100);
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        // ──────────────────────────────────────────────────────────────
+        // SUBMIT
+        // ──────────────────────────────────────────────────────────────
+
+        function submitExam() {
+            if (submitted) return;
+
+            // check if all answered
+            const total = questions.length;
+            const answered = Object.keys(answers).length;
+            if (answered < total) {
+                const confirmSubmit = confirm(
+                    `You have answered ${answered} out of ${total} questions. ${total - answered} question(s) left blank.\n\nSubmit anyway?`
+                );
+                if (!confirmSubmit) return;
+            }
+
+            submitted = true;
+            document.getElementById('submitBtn').disabled = true;
+
+            // ── mark each question ──
+            let correctCount = 0;
+            const wrongList = [];
+
+            questions.forEach(q => {
+                const userAns = answers[q.id] || null;
+                const isCorrect = userAns === q.correct;
+                if (isCorrect) correctCount++;
+                else {
+                    wrongList.push({
+                        id: q.id,
+                        userAns: userAns || '(blank)',
+                        correct: q.correct,
+                        ref: q.ref,
+                        topic: q.topic,
+                        text: q.text
+                    });
+                }
+
+                const card = document.querySelector(`.question-card[data-qid="${q.id}"]`);
+                if (!card) return;
+
+                // add class
+                card.classList.add(isCorrect ? 'correct' : 'wrong');
+
+                // status badge
+                const statusEl = document.getElementById(`status_${q.id}`);
+                if (statusEl) {
+                    statusEl.className = `q-status show ${isCorrect ? 'correct-badge' : 'wrong-badge'}`;
+                    statusEl.innerHTML = isCorrect ?
+                        '<span class="icon">✓</span> Correct' :
+                        '<span class="icon">✗</span> Wrong';
+                }
+
+                // disable radios
+                const radios = card.querySelectorAll(`input[name="q${q.id}"]`);
+                radios.forEach(r => r.disabled = true);
+
+                // highlight correct answer (green border on label)
+                const labels = card.querySelectorAll('.options label');
+                labels.forEach(label => {
+                    const inp = label.querySelector('input');
+                    if (!inp) return;
+                    if (inp.value === q.correct) {
+                        label.style.borderLeft = '4px solid #22c55e';
+                        label.style.paddingLeft = '0.6rem';
+                        label.style.borderRadius = '4px';
+                    }
+                    if (inp.value === userAns && userAns !== q.correct) {
+                        label.style.borderLeft = '4px solid #ef4444';
+                        label.style.paddingLeft = '0.6rem';
+                        label.style.borderRadius = '4px';
+                    }
+                });
+            });
+
+            // ── show results ──
+            showResults(correctCount, wrongList);
+
+            // scroll to results
+            setTimeout(() => {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+        }
+
+        // ──────────────────────────────────────────────────────────────
+        // RESULTS
+        // ──────────────────────────────────────────────────────────────
+
+        function showResults(correctCount, wrongList) {
+            const total = questions.length;
+            const pct = Math.round((correctCount / total) * 100);
+
+            const board = document.getElementById('scoreBoard');
+            board.innerHTML = `
+                <div class="score-item">
+                    <span class="num green">${correctCount}</span>
+                    <span class="lbl">correct</span>
+                </div>
+                <div class="score-item">
+                    <span class="num red">${wrongList.length}</span>
+                    <span class="lbl">wrong</span>
+                </div>
+                <div class="score-item">
+                    <span class="num blue">${total}</span>
+                    <span class="lbl">total</span>
+                </div>
+                <div class="pct">${pct}%</div>
+            `;
+
+            const wrap = document.getElementById('wrongTableWrap');
+
+            if (wrongList.length === 0) {
+                wrap.innerHTML = `
+                    <div class="no-wrong">
+                        <span class="big-icon">🎉</span>
+                        Perfect score! All 62 answers are correct.
+                    </div>
+                `;
+            } else {
+                let tableHTML = `
+                    <div class="wrong-table-wrap">
+                        <table class="wrong-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Your answer</th>
+                                    <th>Correct answer</th>
+                                    <th>Reference</th>
+                                    <th>Topic</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                wrongList.forEach(w => {
+                    const optLabels = ['A', 'B', 'C', 'D'];
+                    const userAnsText = w.userAns !== '(blank)' ? w.userAns : '(blank)';
+                    tableHTML += `
+                        <tr>
+                            <td><span class="q-ref">Q${w.id}</span></td>
+                            <td class="wrong-ans">${userAnsText}</td>
+                            <td class="correct-ans">${w.correct}</td>
+                            <td>${w.ref}</td>
+                            <td class="topic">${w.topic}</td>
+                        </tr>
+                    `;
+                });
+                tableHTML += `
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                wrap.innerHTML = tableHTML;
+            }
+
+            document.getElementById('results').classList.add('show');
+        }
+
+        // ──────────────────────────────────────────────────────────────
+        // RESET
+        // ──────────────────────────────────────────────────────────────
+
+        function resetExam() {
+            if (submitted) {
+                const confirmReset = confirm('Reset all answers and results?');
+                if (!confirmReset) return;
+            }
+
+            submitted = false;
+            document.getElementById('submitBtn').disabled = false;
+
+            // clear answers
+            for (const key in answers) delete answers[key];
+
+            // clear results
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('scoreBoard').innerHTML = '';
+            document.getElementById('wrongTableWrap').innerHTML = '';
+
+            // re-render questions
+            renderQuestions();
+
+            // reset progress
+            updateProgress();
+
+            // scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ──────────────────────────────────────────────────────────────
+        // INIT
+        // ──────────────────────────────────────────────────────────────
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+
+            document.getElementById('submitBtn').addEventListener('click', submitExam);
+            document.getElementById('resetBtn').addEventListener('click', resetExam);
+        });
+    </script>
+
+</body>
+</html>
